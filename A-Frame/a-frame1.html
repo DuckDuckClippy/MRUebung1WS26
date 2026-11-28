@@ -7,29 +7,39 @@
 </head>
 <body>
 <a-scene>
+
     <a-assets timeout="10000">
         <!--Objekte müssen vorgeladen werden-->
         <a-asset-item id="lampe" src="Models/AnisotropyBarnLamp.glb">
             <!--https://github.khronos.org/glTF-Assets/model/AnisotropyBarnLamp-->
         </a-asset-item>
 
+        <a-asset-item id="Skull" src="Models/ScatteringSkull.glb"></a-asset-item>
+        <a-asset-item id="Sofa" src="Models/SheenWoodLeatherSofa.glb"></a-asset-item>
+        <a-asset-item id="Lampe" src="Models/Lantern.glb"></a-asset-item>
+
+
     </a-assets>
 
-    <a-gltf-model src="#lampe" position="0 0 0" scale="1 1 1">
+    <a-gltf-model src="lampe" position="0 0 0" scale="1 1 1">
         <!--        Objekt in der Szene sichtbar machen bzw. geometrische Daten laden-->
-
         <a-entity
                 light="type: point; color: #fff ; intensity: 1.5 ; castShadow: true "
                 position=" 0 0 0.13">
         </a-entity>
-
     </a-gltf-model>
+
+
+    <a-gltf-model src="Skull" position="0 0 0" scale="1 1 1"></a-gltf-model>
+    <a-gltf-model src="Sofa" position="0 0 0" scale="1 1 1"></a-gltf-model>
+    <a-gltf-model src="Lampe" position="0 0 0" scale="1 1 1"></a-gltf-model>
 
 
     <a-box position="0 0 0" color="blue"></a-box>
     <!--    A Frame bekannte Objekte müssen nicht vorgeladen werden, sie kennen auch die Geometrie!-->
     <a-plane position="0 0 0" rotation="-90 0 0" width="4" height="4" color="#7BC8A4"></a-plane>
     <a-plane position="0 0 0" rotation=" 0 0 0" width="4" height="4" color="#7BC8A4"></a-plane>
+
 
 </a-scene>
 </body>
