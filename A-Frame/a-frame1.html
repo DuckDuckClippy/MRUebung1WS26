@@ -7,19 +7,22 @@
 </head>
 <body>
 <a-scene>
-<a-assets timeout="10000">
-    <a-assets-item>
-     <a-gltf-model src="#https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/AnisotropyBarnLamp/glTF-Binary/AnisotropyBarnLamp.glb"
-     position="0 1 -2"
-     scale="1 1 1">
+    <a-assets timeout="10000">
+        <!--Objekte müssen vorgeladen werden-->
+        <a-asset-item id="lampe" src="models/AnisotropyBarnLamp.glb">
+            <!--https://github.khronos.org/glTF-Assets/model/AnisotropyBarnLamp-->
+        </a-asset-item>
+
+    </a-assets>
+
+    <a-gltf-model src="#lampe" position="0 1 -2" scale="1 1 1">
+        <!--        Objekt in der Szene sichtbar machen bzw. geometrische Daten laden-->
+
     </a-gltf-model>
 
-    </a-assets-item> 
-    <a-box position="0 2 -8" color="blue"></a-box>>
 
-
-
-</a-assets>
+    <a-box position="0 2 -8" color="blue"></a-box>
+    <!--    A Frame bekannte Objekte müssen nicht vorgeladen werden, sie kennen auch die Geometrie!-->
 
 </a-scene>
 </body>
