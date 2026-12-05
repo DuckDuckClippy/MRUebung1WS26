@@ -166,6 +166,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
       // ÄNDERUNG ABGABE: Umbennenung zum besseren Verständniss von onRequestSession zu onRequestSessionVR
       function onRequestSessionVR() {
+        console.log("VR AUSGELÖST")
         return navigator.xr.requestSession('immersive-vr').then((session) => {
           vrButton.setSession(session);
           // Set a flag on the session so we can differentiate it from the
@@ -177,6 +178,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
        // ABGABE:
       function onRequestSessionAR() {
+        console.log("AR AUSGELÖST")
         return navigator.xr.requestSession('immersive-ar').then((session) => {
           arButton.setSession(session);
           // Set a flag on the session so we can differentiate it from the
