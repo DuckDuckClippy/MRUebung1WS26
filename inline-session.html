@@ -73,7 +73,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       let inlineSession = null;
       let fov = document.getElementById('vertFOV');
       let fovLabel = document.getElementById('vertFOVLabel');
-
       function updateFov() {
         let value = parseFloat(fov.value);
         // The inlineVerticalFieldOfView is specified in radians.
@@ -97,46 +96,60 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       fov.addEventListener('change', updateFov);
 
       // XR globals.
-      let xrButton = null;
-      let xrButtonAR = null;
+      
+      // ABGABE: Umbenennung zum besseren Verständnis von xrButton zu vr Button
+      let vrButton = null;
+      // ABGABE: AR-Button hinzugefügt
+      let arButton = null;
+
       let xrImmersiveRefSpace = null;
       let xrInlineRefSpace = null;
-      let statusAR = false;
 
       // WebGL scene globals.
       let gl = null;
       let renderer = null;
       let scene = new Scene();
       let solarSystem = new Gltf2Node({url: 'media/gltf/space/space.gltf'});
-      let skybox = new SkyboxNode({url: 'media/textures/milky-way-4k.png'});
       scene.addNode(solarSystem);
+
+
+       // ABGABE: Skybox in Variable speichern vor hinzufügen zur szene (Originalzeile: scene.addNode(new SkyboxNode({url: 'media/textures/milky-way-4k.png'}));)
+      let skybox = new SkyboxNode({url: 'media/textures/milky-way-4k.png'})
       scene.addNode(skybox);
 
+      let arActive = false;
+
+      
+
+
       function initXR() {
-        xrButton = new WebXRButton({
-          onRequestSession: onRequestSession,
+        vrButton = new WebXRButton({
+          onRequestSession: onRequestSessionVR,
           onEndSession: onEndSession
         });
-        document.querySelector('header').appendChild(xrButton.domElement);
 
-          xrButtonAR = new WebXRButton({
-              onRequestSession: onRequestSessionAR,
-              onEndSession: onEndSession,
-              textContent: 'Request AR Session',
-              textXRNotFoundTitle: 'AR Not Supported',
-              textEnterXRTitle: 'Enter AR',
-              textExitXRTitle: 'Exit AR',
-          });
-        document.querySelector('header').appendChild(xrButtonAR.domElement);
+        // ABGABE:
+        arButton = new WebXRButton({
+          onRequestSession: onRequestSessionAR,
+          onEndSession: onEndSession
+        });
+
+
+        document.querySelector('header').appendChild(vrButton.domElement);
+
+        // ABGABE:
+        document.querySelector('header').appendChild(arButton.domElement);
+
 
         if (navigator.xr) {
           navigator.xr.isSessionSupported('immersive-vr').then((supported) => {
-            xrButton.enabled = supported;
+            vrButton.enabled = supported;
           });
 
+          // ABGABE:
           navigator.xr.isSessionSupported('immersive-ar').then((supported) => {
-            xrButtonAR.enabled = supported;
-            });
+            arButton.enabled = supported;
+          });
 
           // Start up an inline session, which should always be supported on
           // browsers that support WebXR regardless of the available hardware.
@@ -148,9 +161,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
       }
 
-      function onRequestSession() {
+      // ÄNDERUNG ABGABE: Umbennenung zum besseren Verständniss von onRequestSession zu onRequestSessionVR
+      function onRequestSessionVR() {
         return navigator.xr.requestSession('immersive-vr').then((session) => {
-          xrButton.setSession(session);
+          vrButton.setSession(session);
           // Set a flag on the session so we can differentiate it from the
           // inline session.
           session.isImmersive = true;
@@ -158,16 +172,20 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         });
       }
 
+       // ABGABE:
       function onRequestSessionAR() {
-          return navigator.xr.requestSession('immersive-ar').then((session) => {
-              xrButtonAR.setSession(session);
-              // Set a flag on the session so we can differentiate it from the
-              // inline session.
-              session.isImmersive = true;
-              statusAR = true;
-              onSessionStarted(session);
-          });
+        return navigator.xr.requestSession('immersive-ar').then((session) => {
+          arButton.setSession(session);
+          // Set a flag on the session so we can differentiate it from the
+          // inline session.
+          session.isImmersive = true;
+          arActive=true;
+          onSessionStarted(session);
+        });
       }
+
+
+
 
       function onSessionStarted(session) {
         session.addEventListener('end', onSessionEnded);
@@ -231,9 +249,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       function onSessionEnded(event) {
         // Only reset the button when the immersive session ends.
         if (event.session.isImmersive) {
-          xrButton.setSession(null);
-          xrButtonAR.setSession(null);
-          statusAR = false;
+          vrButton.setSession(null);
+          
+          // ABGABE:
+          arButton.setSession(null);
+          arActive = false;
           skybox.visible = true;
         }
       }
@@ -268,13 +288,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             gl.viewport(viewport.x, viewport.y,
                         viewport.width, viewport.height);
 
-              if(session.isImmersive){
-                  if (statusAR === true) {
-                      skybox.visible = false;
-                  }
-              }
-
             scene.draw(view.projectionMatrix, view.transform);
+            
+            // ABGABE:
+            if (arActive === true && session.isImmersive === true){
+              skybox.visible = false;
+            }
+
           }
         }
 
